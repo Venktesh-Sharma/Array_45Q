@@ -1,0 +1,360 @@
+// 1. Sum
+static int sum(int[] arr){
+    int s = 0;
+    for(int x: arr) s += x;
+    return s;
+}
+
+// 2. Average
+static double average(int[] arr){
+    return (double) sum(arr) / arr.length;
+}
+
+// 3. Max & Min
+static int max(int[] arr){
+    int m = arr[0];
+    for(int x: arr) if(x > m) m = x;
+    return m;
+}
+static int min(int[] arr){
+    int m = arr[0];
+    for(int x: arr) if(x < m) m = x;
+    return m;
+}
+
+// 4. Linear Search
+static int search(int[] arr, int key){
+    for(int i=0;i<arr.length;i++)
+        if(arr[i]==key) return i;
+    return -1;
+}
+
+// 5. Count occurrences
+static int countOcc(int[] arr, int key){
+    int c=0;
+    for(int x: arr) if(x==key) c++;
+    return c;
+}
+
+// 6. Replace occurrences
+static void replace(int[] arr, int oldVal, int newVal){
+    for(int i=0;i<arr.length;i++)
+        if(arr[i]==oldVal) arr[i]=newVal;
+}
+
+// 7. Contains
+static boolean contains(int[] arr, int key){
+    return search(arr,key) != -1;
+}
+
+// 8. Count even/odd
+static void evenOdd(int[] arr){
+    int e=0,o=0;
+    for(int x: arr){
+        if(x%2==0) e++; else o++;
+    }
+    System.out.println("Even:"+e+" Odd:"+o);
+}
+
+// 9. Separate even/odd
+static void separate(int[] arr){
+    ArrayList<Integer> e=new ArrayList<>();
+    ArrayList<Integer> o=new ArrayList<>();
+    for(int x: arr){
+        if(x%2==0) e.add(x); else o.add(x);
+    }
+}
+
+// 10. Copy array
+static int[] copy(int[] arr){
+    return arr.clone();
+}
+
+// 11. Merge arrays
+static int[] merge(int[] a, int[] b){
+    int[] c = new int[a.length+b.length];
+    int i=0;
+    for(int x:a) c[i++]=x;
+    for(int x:b) c[i++]=x;
+    return c;
+}
+
+// 12. Compare arrays
+static boolean equal(int[] a, int[] b){
+    return Arrays.equals(a,b);
+}
+
+// 13. First occurrence
+static int firstOcc(int[] arr, int key){
+    return search(arr,key);
+}
+
+// 14. Last occurrence
+static int lastOcc(int[] arr, int key){
+    for(int i=arr.length-1;i>=0;i--)
+        if(arr[i]==key) return i;
+    return -1;
+}
+
+// 15. Left shift
+static void leftShift(int[] arr){
+    int first = arr[0];
+    for(int i=0;i<arr.length-1;i++)
+        arr[i]=arr[i+1];
+    arr[arr.length-1]=first;
+}
+
+// 16. Right shift
+static void rightShift(int[] arr){
+    int last = arr[arr.length-1];
+    for(int i=arr.length-1;i>0;i--)
+        arr[i]=arr[i-1];
+    arr[0]=last;
+}
+
+// 17. Sort ascending
+static void sortAsc(int[] arr){
+    Arrays.sort(arr);
+}
+
+// 18. Sort descending
+static void sortDesc(int[] arr){
+    Arrays.sort(arr);
+    for(int i=0;i<arr.length/2;i++){
+        int t=arr[i];
+        arr[i]=arr[arr.length-1-i];
+        arr[arr.length-1-i]=t;
+    }
+}
+
+// 19. Second largest
+static int secondLargest(int[] arr){
+    int max=Integer.MIN_VALUE, second=Integer.MIN_VALUE;
+    for(int x: arr){
+        if(x>max){ second=max; max=x; }
+        else if(x>second && x!=max) second=x;
+    }
+    return second;
+}
+
+// 20. Second smallest
+static int secondSmallest(int[] arr){
+    int min=Integer.MAX_VALUE, second=Integer.MAX_VALUE;
+    for(int x: arr){
+        if(x<min){ second=min; min=x; }
+        else if(x<second && x!=min) second=x;
+    }
+    return second;
+}
+
+// 21. Remove duplicates
+static int[] removeDup(int[] arr){
+    return Arrays.stream(arr).distinct().toArray();
+}
+
+// 22. Frequency
+static void frequency(int[] arr){
+    HashMap<Integer,Integer> map=new HashMap<>();
+    for(int x: arr)
+        map.put(x,map.getOrDefault(x,0)+1);
+    System.out.println(map);
+}
+
+// 23. Reverse in-place
+static void reverse(int[] arr){
+    for(int i=0;i<arr.length/2;i++){
+        int t=arr[i];
+        arr[i]=arr[arr.length-1-i];
+        arr[arr.length-1-i]=t;
+    }
+}
+
+// 24. Rotate right k
+static void rotateRight(int[] arr,int k){
+    k%=arr.length;
+    reverse(arr);
+    reverse(arr,0,k-1);
+    reverse(arr,k,arr.length-1);
+}
+
+// 25. Rotate left k
+static void rotateLeft(int[] arr,int k){
+    k%=arr.length;
+    reverse(arr,0,k-1);
+    reverse(arr,k,arr.length-1);
+    reverse(arr);
+}
+
+static void reverse(int[] arr,int l,int r){
+    while(l<r){
+        int t=arr[l];
+        arr[l++]=arr[r];
+        arr[r--]=t;
+    }
+}
+
+// 26. Largest 3
+static void largest3(int[] arr){
+    Arrays.sort(arr);
+    System.out.println(arr[arr.length-1]+" "+arr[arr.length-2]+" "+arr[arr.length-3]);
+}
+
+// 27. Smallest 3
+static void smallest3(int[] arr){
+    Arrays.sort(arr);
+    System.out.println(arr[0]+" "+arr[1]+" "+arr[2]);
+}
+
+// 28. Sum even/odd
+static void sumEvenOdd(int[] arr){
+    int e=0,o=0;
+    for(int x: arr){
+        if(x%2==0) e+=x; else o+=x;
+    }
+    System.out.println("Even:"+e+" Odd:"+o);
+}
+
+// 29. Replace negative with 0
+static void replaceNeg(int[] arr){
+    for(int i=0;i<arr.length;i++)
+        if(arr[i]<0) arr[i]=0;
+}
+
+// 30. Replace 0 with 1
+static void replaceZero(int[] arr){
+    for(int i=0;i<arr.length;i++)
+        if(arr[i]==0) arr[i]=1;
+}
+
+// 31. Difference max-min
+static int diff(int[] arr){
+    return max(arr)-min(arr);
+}
+
+// 32. Pair sum
+static void pairSum(int[] arr,int target){
+    HashSet<Integer> set=new HashSet<>();
+    for(int x: arr){
+        if(set.contains(target-x))
+            System.out.println(x+" "+(target-x));
+        set.add(x);
+    }
+}
+
+// 33. Check sorted
+static boolean isSorted(int[] arr){
+    for(int i=1;i<arr.length;i++)
+        if(arr[i]<arr[i-1]) return false;
+    return true;
+}
+
+// 34. Count > given
+static int countGreater(int[] arr,int k){
+    int c=0;
+    for(int x: arr) if(x>k) c++;
+    return c;
+}
+
+// 35. Move zeroes
+static void moveZeroes(int[] arr){
+    int j=0;
+    for(int i=0;i<arr.length;i++)
+        if(arr[i]!=0){
+            int t=arr[i];
+            arr[i]=arr[j];
+            arr[j++]=t;
+        }
+}
+
+// 36. Rearrange +/- alternate
+static void rearrange(int[] arr){
+    Arrays.sort(arr);
+}
+
+// 37. Majority element
+static int majority(int[] arr){
+    int count=0, cand=0;
+    for(int x: arr){
+        if(count==0) cand=x;
+        count += (x==cand)?1:-1;
+    }
+    return cand;
+}
+
+// 38. Intersection
+static Set<Integer> intersection(int[] a,int[] b){
+    Set<Integer> s1=new HashSet<>();
+    Set<Integer> res=new HashSet<>();
+    for(int x:a) s1.add(x);
+    for(int x:b) if(s1.contains(x)) res.add(x);
+    return res;
+}
+
+// 39. Union
+static Set<Integer> union(int[] a,int[] b){
+    Set<Integer> s=new HashSet<>();
+    for(int x:a) s.add(x);
+    for(int x:b) s.add(x);
+    return s;
+}
+
+// 40. Missing number
+static int missing(int[] arr,int n){
+    int sum=n*(n+1)/2;
+    for(int x:arr) sum-=x;
+    return sum;
+}
+
+// 41. Duplicate (1 duplicate)
+static int duplicate(int[] arr){
+    HashSet<Integer> s=new HashSet<>();
+    for(int x: arr){
+        if(!s.add(x)) return x;
+    }
+    return -1;
+}
+
+// 42. Single element
+static int single(int[] arr){
+    int res=0;
+    for(int x: arr) res ^= x;
+    return res;
+}
+
+// 43. Kadane’s Algorithm
+static int maxSubArray(int[] arr){
+    int max=arr[0], cur=arr[0];
+    for(int i=1;i<arr.length;i++){
+        cur=Math.max(arr[i],cur+arr[i]);
+        max=Math.max(max,cur);
+    }
+    return max;
+}
+
+// 44. Count subarrays with sum
+static int countSub(int[] arr,int k){
+    HashMap<Integer,Integer> map=new HashMap<>();
+    map.put(0,1);
+    int sum=0,count=0;
+    for(int x: arr){
+        sum+=x;
+        if(map.containsKey(sum-k))
+            count+=map.get(sum-k);
+        map.put(sum,map.getOrDefault(sum,0)+1);
+    }
+    return count;
+}
+
+// 45. Longest distinct subarray
+static int longestDistinct(int[] arr){
+    HashSet<Integer> set=new HashSet<>();
+    int l=0,max=0;
+    for(int r=0;r<arr.length;r++){
+        while(set.contains(arr[r])){
+            set.remove(arr[l++]);
+        }
+        set.add(arr[r]);
+        max=Math.max(max,r-l+1);
+    }
+    return max;
+}
